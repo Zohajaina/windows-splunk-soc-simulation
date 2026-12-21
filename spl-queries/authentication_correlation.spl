@@ -1,0 +1,4 @@
+# Corrélation chronologique des événements d'authentification (4625, 4624, 4672)
+index=main host="WIN-ENDPOINT-01" sourcetype="WinEventLog:Security" EventCode IN (4624, 4625, 4672)
+| table _time, EventCode, Nom_du_compte, Domaine_du_compte, Raison_de_l_échec
+| sort - _time
