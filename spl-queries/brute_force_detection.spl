@@ -1,0 +1,6 @@
+# Détection d'une rafale d'échecs d'authentification (>= 3 en 2 minutes)
+index=main host="WIN-ENDPOINT-01" sourcetype="WinEventLog:Security" EventCode=4625
+| bin _time span=2m
+| stats count as tentatives_echouees values(Nom_du_compte) as comptes by _time, host
+| where tentatives_echouees >= 3
+| sort - _time
