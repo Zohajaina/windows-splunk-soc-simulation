@@ -1,0 +1,4 @@
+# Extraction des échecs d'authentification (EventCode 4625)
+index=main host="WIN-ENDPOINT-01" sourcetype="WinEventLog:Security" EventCode=4625
+| table _time, Nom_du_compte, Domaine_du_compte, Adresse_du_réseau_source, Raison_de_l_échec, Nom_du_processus_de_l_appelant
+| sort - _time
